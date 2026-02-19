@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b7i875x45xx5r"]
+
+[ext_resource type="Texture2D" uid="uid://cklkl4idyhdd6" path="res://PNG/shipGreen_manned.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://bmlcvunod3eaa" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="PackedScene" uid="uid://86jr2eb5m563" path="res://projectile.tscn" id="2_i3pqv"]
+
+[node name="Player" type="Area2D" unique_id=841118548]
+scale = Vector2(0.46434203, 0.46434203)
+script = ExtResource("1_onrkg")
+ProjectileScene = ExtResource("2_i3pqv")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1629913722]
+texture = ExtResource("1_4flbx")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=649603744]
+polygon = PackedVector2Array(-23, -5, -30, -12, -35, -28, -31, -47, -18, -58, -10, -62, 7, -62, 20, -58, 24, -52, 32, -40, 32, -40, 33, -27, 30, -15, 23, -6, 48, 4, 54, 2, 60, 4, 63, 11, 60, 17, 63, 24, 62, 29, 59, 34, 49, 37, 45, 46, 35, 54, 11, 61, -8, 61, -31, 56, -47, 45, -51, 37, -62, 31, -62, 22, -60, 18, -63, 11, -59, 5, -54, 2, -47, 5, -37, -1)
+
+[node name="ProjectileSpawn" type="Marker2D" parent="." unique_id=1601472729]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="hit" from="." to="." method="_on_hit"]

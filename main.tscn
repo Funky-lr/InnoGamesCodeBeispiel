@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bqpsi8oiod2po"]
+
+[ext_resource type="Script" uid="uid://mfmfhj68ev6s" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dqf0xwm73spdr" path="res://enemy.tscn" id="2_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://dxmndf62x3lnx" path="res://PNG/69b18a17.png" id="3_7mycd"]
+[ext_resource type="PackedScene" uid="uid://b7i875x45xx5r" path="res://player.tscn" id="3_lquwl"]
+[ext_resource type="PackedScene" uid="uid://cltah1qw2qx6p" path="res://hud.tscn" id="4_1bvp3"]
+
+[sub_resource type="Curve2D" id="Curve2D_7dm0k"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 3, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 478, 1, 0, 0, 0, 0, 478, 1, 0, 0, 0, 0, 478, 720, 0, 0, 0, 0, 1, 718, 0, 0, 0, 0, -3, 4)
+}
+point_count = 8
+
+[node name="Main" type="Node" unique_id=1421389529]
+script = ExtResource("1_h2yge")
+enemy_scene = ExtResource("2_1bvp3")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1542731690]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.07708333, 0, 0.51988107, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1181079788]
+offset_left = -134.00002
+offset_right = 1210.0
+offset_bottom = 768.0
+scale = Vector2(0.7013061, 0.95128566)
+texture = ExtResource("3_7mycd")
+stretch_mode = 2
+
+[node name="Player" parent="." unique_id=841118548 instance=ExtResource("3_lquwl")]
+
+[node name="EnemyTimer" type="Timer" parent="." unique_id=1233597512]
+wait_time = 0.5
+
+[node name="ScoreTimer" type="Timer" parent="." unique_id=945513620]
+
+[node name="StartTimer" type="Timer" parent="." unique_id=125332386]
+wait_time = 2.0
+one_shot = true
+
+[node name="StartPosition" type="Marker2D" parent="." unique_id=53147138]
+position = Vector2(240, 450)
+
+[node name="EnemyPath" type="Path2D" parent="." unique_id=790669067]
+curve = SubResource("Curve2D_7dm0k")
+
+[node name="EnemySpawnLocation" type="PathFollow2D" parent="EnemyPath" unique_id=1675840447]
+position = Vector2(3, 1)
+rotation = 3.1415927
+
+[node name="HUD" parent="." unique_id=68577423 instance=ExtResource("4_1bvp3")]
+
+[connection signal="hit" from="Player" to="." method="game_over"]
+[connection signal="timeout" from="EnemyTimer" to="." method="_on_enemy_timer_timeout"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
+[connection signal="start_game" from="HUD" to="." method="new_game"]

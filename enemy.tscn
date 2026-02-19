@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dqf0xwm73spdr"]
+
+[ext_resource type="Script" uid="uid://b52oakkrb7ex4" path="res://enemy.gd" id="1_4gyqm"]
+[ext_resource type="Texture2D" uid="uid://wc5l7fpjkdls" path="res://Enemy sprites/ghost.png" id="2_qi2p4"]
+
+[node name="Enemy" type="RigidBody2D" unique_id=1470350212 groups=["enemy"]]
+collision_layer = 5
+collision_mask = 2
+gravity_scale = 0.0
+script = ExtResource("1_4gyqm")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=998584823]
+modulate = Color(1, 1, 1, 0.52156866)
+texture = ExtResource("2_qi2p4")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=923736043]
+polygon = PackedVector2Array(-26, 0, -26, -19, -23, -28, -17, -34, -10, -37, 11, -37, 18, -33, 22, -29, 26, -21, 25, 22, 25, 26, 18, 37, 13, 37, 8, 29, 2, 37, -2, 37, -7, 30, -12, 37, -16, 37, -25, 24)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=770783238]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://86jr2eb5m563"]
+
+[ext_resource type="Script" uid="uid://dtvaaa40arpho" path="res://projectile.gd" id="1_dgwo2"]
+[ext_resource type="Texture2D" uid="uid://bwq4nroxd6b7t" path="res://Enemy sprites/snake.png" id="1_qxf0c"]
+[ext_resource type="Texture2D" uid="uid://rue8sbdy1vnl" path="res://PNG/snake.png" id="2_dgwo2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sxmqc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_qxf0c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_dgwo2")
+}],
+"loop": true,
+"name": &"projectile_shoot",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2xblw"]
+radius = 26.900663
+height = 53.801327
+
+[node name="Projectile" type="Area2D" unique_id=1279242915 groups=["PlayerProjectiles"]]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_dgwo2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=747661787 groups=["PlayerProjectiles"]]
+sprite_frames = SubResource("SpriteFrames_sxmqc")
+animation = &"projectile_shoot"
+frame = 1
+frame_progress = 0.3795107
+speed_scale = 1.8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1465825072]
+scale = Vector2(1.1895617, -0.6671717)
+shape = SubResource("CapsuleShape2D_2xblw")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
