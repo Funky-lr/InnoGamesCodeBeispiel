@@ -34,6 +34,8 @@ texture = ExtResource("3_7mycd")
 stretch_mode = 2
 
 [node name="Player" parent="." unique_id=841118548 instance=ExtResource("3_lquwl")]
+speed = 400
+shoot_cooldown = 0.2
 
 [node name="EnemyTimer" type="Timer" parent="." unique_id=1233597512]
 wait_time = 0.5

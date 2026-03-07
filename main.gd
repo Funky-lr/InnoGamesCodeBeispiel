@@ -1,6 +1,8 @@
 extends Node
 @export var enemy_scene: PackedScene
 var score
+var is_game_over = false
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -12,6 +14,7 @@ func _process(delta: float) -> void:
 
 
 func game_over() -> void:
+	is_game_over = true
 	$ScoreTimer.stop()
 	$EnemyTimer.stop()
 	$HUD.show_game_over()

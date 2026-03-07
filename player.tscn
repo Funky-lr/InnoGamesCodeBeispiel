@@ -7,7 +7,9 @@
 [node name="Player" type="Area2D" unique_id=841118548]
 scale = Vector2(0.46434203, 0.46434203)
 script = ExtResource("1_onrkg")
+speed = null
 ProjectileScene = ExtResource("2_i3pqv")
+shoot_cooldown = null
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1629913722]
