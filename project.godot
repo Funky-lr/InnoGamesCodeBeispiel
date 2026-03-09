@@ -14,6 +14,7 @@ config/name="InnoGamesCodeBeispiel"
 run/main_scene="uid://bqpsi8oiod2po"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
+config/tags=PackedStringArray("game")
 
 [display]
 
